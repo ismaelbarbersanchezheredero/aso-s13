@@ -22,7 +22,19 @@ steps:
       - '--all-tags'
       - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/app-info-service'
 
-# Configuración de imágenes a construir
+  # Paso 3: Actualizar cloud run para la nueva imagen
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    args:
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'app-info-service'
+      - '--image'
+      - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/app-info-service:${BUILD_ID}'
+
+  
+        # Configuración de imágenes a construir
 images:
   - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/app-info-service:${BUILD_ID}'
   - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/app-info-service:latest'
